@@ -434,9 +434,9 @@
   },
   {
     "id": "aime-2026",
-    "name": "AIME Qualifier",
-    "description": "Qualified for and competed in the 2026 AIME",
-    "detailedDescription": "Qualified for the 2026 American Invitational Mathematics Examination (AIME) through performance on the AMC 10/12 series. AIME is an invitation-only mathematics competition administered by the Mathematical Association of America for high-performing AMC students.",
+    "name": "AIME ×2",
+    "description": "132/150 2025 AMC 10, 103.5/150 2026 AMC 12",
+    "detailedDescription": "Qualified twice for the American Invitational Mathematics Examination (AIME). Scored 132/150 on the 2025 AMC 10 and 103.5/150 on the 2026 AMC 12.",
     "date": "2026-02-05",
     "image": "/awards/maa.jpeg",
     "difficulty": "major",

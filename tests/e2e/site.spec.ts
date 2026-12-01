@@ -44,6 +44,24 @@ test.describe("shell", () => {
     expect(errors, errors.join("\n")).toEqual([]);
   });
 
+  test("home features the four selected awards in order", async ({ page }) => {
+    await page.goto("/");
+    const awards = page.locator("section").filter({
+      has: page.getByRole("heading", { name: "Top awards", exact: true }),
+    });
+    await expect(awards.getByRole("heading", { level: 3 })).toHaveText([
+      "Math Kangaroo International Camp",
+      "USAAIO Round 1 Honor Roll",
+      "USACO Platinum",
+      "AIME ×2",
+    ]);
+    await expect(awards.getByRole("link", { name: /AIME ×2/ })).toHaveAttribute(
+      "href",
+      "/awards?id=aime-2026",
+    );
+    await expect(awards.getByText("132/150 2025 AMC 10, 103.5/150 2026 AMC 12")).toBeVisible();
+  });
+
   test("nav links reach every page with the right title", async ({ page }) => {
     await page.goto("/");
     const routes: Array<[string, RegExp]> = [
