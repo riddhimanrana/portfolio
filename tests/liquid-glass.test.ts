@@ -146,6 +146,31 @@ describe("createLiquidGlass", () => {
     expect(seen).toEqual(["loading", "ready"]);
   });
 
+  it("replaces a stale first snapshot before showing the navbar, even without a scroll", async () => {
+    const f = fakeEnv();
+    const glass = createLiquidGlass(f.env);
+    const seen: string[] = [];
+    glass.subscribe(() => seen.push(glass.getState().status));
+    glass.init({ waitForHero: false });
+    f.runIdle();
+    await flush();
+
+    const r = f.renderer()!;
+    const capture = r.captureSnapshot;
+    r.textureHeight = 4800 * r.scaleFactor;
+    r.texture = {} as WebGLTexture;
+    await flush();
+    // ResizeObserver can report the same reflow after the frame callback saw the new height.
+    f.fire(LAYOUT_CHANGE_EVENT);
+    await flush();
+
+    expect(capture).toHaveBeenCalledTimes(1);
+    expect(r.textureHeight).toBe(f.env.bodyScrollHeight() * r.scaleFactor);
+    expect(seen).toEqual(["loading", "capturing", "ready"]);
+    expect(r.canvas.style.opacity).toBe("1");
+    glass.dispose();
+  });
+
   it("waits for the hero entrance on the home page, with a fallback timer", () => {
     const f = fakeEnv();
     const glass = createLiquidGlass(f.env);

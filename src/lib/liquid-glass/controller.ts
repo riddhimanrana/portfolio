@@ -102,6 +102,21 @@ export function createLiquidGlass(env: LiquidGlassEnv): LiquidGlassController {
     renderer.canvas.style.pointerEvents = "none";
   }
 
+  function heightChanged(renderer: LiquidGLRenderer) {
+    const expected = Math.round(env.bodyScrollHeight() * renderer.scaleFactor);
+    return Math.abs(expected - renderer.textureHeight) > 2;
+  }
+
+  function invalidateSnapshot(renderer: LiquidGLRenderer) {
+    layoutRevision++;
+    snapshotDirty = true;
+    cancelIdleCapture?.();
+    cancelScrollSettle?.();
+    showCanvas(renderer, false);
+    pauseLoop(renderer);
+    if (state.enabled) setStatus("capturing");
+  }
+
   // ---- renderer adoption ---------------------------------------------------
   /** Wrap the renderer once so every snapshot (ours or liquidGL's own) is reported. */
   function adopt(renderer: LiquidGLRenderer) {
@@ -131,15 +146,7 @@ export function createLiquidGlass(env: LiquidGlassEnv): LiquidGlassController {
       })
     );
 
-    cleanups.push(env.addWindowListener(LAYOUT_CHANGE_EVENT, () => {
-      layoutRevision++;
-      snapshotDirty = true;
-      cancelIdleCapture?.();
-      cancelScrollSettle?.();
-      showCanvas(renderer, false);
-      pauseLoop(renderer);
-      if (state.enabled) setStatus("capturing");
-    }));
+    cleanups.push(env.addWindowListener(LAYOUT_CHANGE_EVENT, () => invalidateSnapshot(renderer)));
 
     // Keep CSS glass during content animations. Rebuild one texture when the
     // user next scrolls and settles, outside the accordion's interaction.
@@ -151,8 +158,7 @@ export function createLiquidGlass(env: LiquidGlassEnv): LiquidGlassController {
           cancelScrollSettle?.();
           cancelScrollSettle = env.setTimeout(() => {
             if (!state.enabled || renderer._capturing || !Number.isFinite(renderer.scaleFactor)) return;
-            const expected = Math.round(env.bodyScrollHeight() * renderer.scaleFactor);
-            if (snapshotDirty || Math.abs(expected - renderer.textureHeight) > 2) {
+            if (snapshotDirty || heightChanged(renderer)) {
               cancelIdleCapture = env.requestIdle(() => {
                 if (!disposed && state.enabled) void renderer.captureSnapshot();
               }, IDLE_TIMEOUT_MS);
@@ -168,9 +174,13 @@ export function createLiquidGlass(env: LiquidGlassEnv): LiquidGlassController {
   function awaitFirstTexture(renderer: LiquidGLRenderer) {
     const check = () => {
       if (disposed) return;
-      if (renderer.texture) {
+      if (renderer.texture && !renderer._capturing) {
         adopt(renderer);
-        if (state.enabled) {
+        if (state.enabled && heightChanged(renderer)) {
+          // Let ResizeObserver finish reporting the initial reflow before replacing the stale texture.
+          invalidateSnapshot(renderer);
+          requestAnimationFrame(() => void renderer.captureSnapshot());
+        } else if (state.enabled) {
           showCanvas(renderer, true);
           setStatus("ready");
         } else {
