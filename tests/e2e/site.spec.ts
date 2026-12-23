@@ -118,21 +118,25 @@ test.describe("shell", () => {
 
 test.describe("work experience", () => {
   test("groups roles under one employer and keeps each role expandable", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#experience");
     const vela = page.getByRole("region", { name: "Vela", exact: true });
-    await vela.scrollIntoViewIfNeeded();
+    await expect(vela).toBeInViewport();
     await hydrated(page, "work-experience");
     await expect(page.getByRole("heading", { name: "Vela", exact: true })).toHaveCount(1);
     await expect(page.getByRole("img", { name: "Vela logo", exact: true })).toHaveCount(1);
     await expect(vela).toContainText("Sep 2026 - Present");
     await expect(vela).toContainText("Jun 2025 - Aug 2026");
-    const founding = vela.getByRole("button", { name: /Part-time Founding Engineer/ });
+    await expect(vela.getByText(/\$7M seed round.*\$1\.3M pre-seed/)).toBeVisible();
+    const founding = vela.getByRole("button", { name: /Founding Engineer, AI Infrastructure.*Part-time/ });
     const intern = vela.getByRole("button", { name: /Software Engineering Intern/ });
     await founding.click();
+    await expect(vela.getByText(/DAG-based decision engine/)).toBeVisible();
+    await expect(vela.getByText(/on-device computer vision.*50 Hz/)).toBeVisible();
+    await expect(vela.getByText(/execution engine for enterprise AI agents/)).toBeHidden();
     await intern.click();
     await expect(founding).toHaveAttribute("aria-expanded", "true");
     await expect(intern).toHaveAttribute("aria-expanded", "true");
-    await expect(vela.getByText("Worked in person in San Francisco.", { exact: true })).toBeVisible();
+    await expect(vela.getByText(/inference routing across six language models/)).toBeVisible();
 
     const alphastar = page.getByRole("region", { name: "AlphaStar Academy", exact: true });
     await expect(page.getByRole("heading", { name: "AlphaStar Academy", exact: true })).toHaveCount(1);
@@ -166,7 +170,7 @@ test.describe("liquid glass", () => {
       };
     });
 
-    const role = vela.getByRole("button", { name: /Part-time Founding Engineer/ });
+    const role = vela.getByRole("button", { name: /Founding Engineer/ });
     for (let i = 0; i < 4; i++) {
       await role.click();
       await page.waitForTimeout(400);

@@ -2,6 +2,7 @@ import type { OptimizedImage } from "./image";
 
 export interface Experience {
   title: string;
+  companySummary?: string;
   subtext: string;
   logo: string;
   date: string;

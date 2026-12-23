@@ -42,6 +42,7 @@ const projectSchema = z.object({
 
 const experienceSchema = z.object({
   title: z.string().min(1),
+  companySummary: z.string().min(1).optional(),
   subtext: z.string().min(1),
   logo: z.string().startsWith("/"),
   date: z.string().min(1),

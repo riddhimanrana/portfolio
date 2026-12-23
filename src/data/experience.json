@@ -1,10 +1,11 @@
 [
   {
     "title": "Vela",
-    "subtext": "Part-time Founding Engineer",
+    "companySummary": "Planeteer Capital led Vela's $7M seed round after a $1.3M pre-seed from a16z speedrun and Z Fellows.",
+    "subtext": "Founding Engineer, AI Infrastructure · Part-time",
     "logo": "/logos/vela.svg",
     "date": "Sep 2026 - Present",
-    "details": "Work in person in San Francisco on weekends and remotely/hybrid after school.\nLead SOC 2, ISO, security/compliance, and internal company operations.\nOwn product and brand systems across UI/UX, agent workflows, custom typography, theme, animated icons, landing pages, and product motion.\nBuilt eight investor/public demo films with Three.js, technical visualization, interaction capture, and high-fidelity motion design.",
+    "details": "Built a DAG-based decision engine for power infrastructure. It traces how a transformer delay shifts a site's power-on date and ranks viable replacements by schedule impact and installed cost.\nDeveloped on-device computer vision for iOS and Android. It combines hand pose estimation with 50 Hz motion data to warn crews when their work falls out of frame.\nEngineered Vela Studio's GPU rendering pipeline so interrupted jobs can reuse verified frames. Produced eight films for investors and product launches.\nLead Vela's SOC 2 and ISO compliance work.",
     "link": "https://www.velaenergy.ai"
   },
   {
@@ -12,7 +13,7 @@
     "subtext": "Software Engineering Intern",
     "logo": "/logos/vela.svg",
     "date": "Jun 2025 - Aug 2026",
-    "details": "Worked in person in San Francisco.\nBuilt core product UI/UX and agent-workflow interfaces across Vela’s energy software.\nHelped establish the company’s visual system, landing experience, product animations, and internal engineering/operations foundations.",
+    "details": "Built an execution engine for enterprise AI agents. Idempotent tool calls and replayable event streams let engineers reconnect mid-run without repeating work.\nImplemented inference routing across six language models from OpenAI, Anthropic and Google.\nScoped vector and keyword search to each user's project permissions and pinned citations to exact document revisions.",
     "link": "https://www.velaenergy.ai"
   },
   {

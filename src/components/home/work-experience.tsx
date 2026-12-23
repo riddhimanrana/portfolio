@@ -26,13 +26,21 @@ export function WorkExperience({ experiences }: { experiences: Experience[] }) {
         const grouped = roles.length > 1;
 
         if (grouped) {
+          const summary = roles.find((role) => role.companySummary)?.companySummary;
           return (
             <section key={company} aria-label={company} className="border-b border-border py-6">
               <div className="grid grid-cols-[3.25rem_1fr] items-center gap-4">
                 <CompanyLogo experience={first} />
-                <h3 className="text-base font-medium tracking-[-0.02em] sm:text-lg">
-                  {company}
-                </h3>
+                <div>
+                  <h3 className="text-base font-medium tracking-[-0.02em] sm:text-lg">
+                    {company}
+                  </h3>
+                  {summary && (
+                    <p className="mt-1 text-pretty text-sm leading-6 text-muted-foreground">
+                      {summary}
+                    </p>
+                  )}
+                </div>
               </div>
               <div className="ml-6 mt-2 border-l border-border pl-11">
                 {roles.map((role) => (
@@ -44,13 +52,13 @@ export function WorkExperience({ experiences }: { experiences: Experience[] }) {
                     <span aria-hidden="true" className="absolute -left-12 top-7 size-2 rounded-full bg-muted-foreground ring-4 ring-background" />
                     <AccordionTrigger className="py-5 text-left hover:no-underline">
                       <div className="grid flex-1 gap-1 pr-4 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-5">
-                        <span className="text-sm font-medium sm:text-base">{role.subtext}</span>
+                        <span className="text-balance text-sm font-medium sm:text-base">{role.subtext}</span>
                         <span className="text-xs leading-5 text-muted-foreground sm:text-right sm:text-sm">
                           {role.date}
                         </span>
                       </div>
                     </AccordionTrigger>
-                    <AccordionContent className="pb-5">
+                    <AccordionContent className="max-w-3xl pb-5">
                       <RoleDetails experience={role} showWebsite={false} />
                     </AccordionContent>
                   </AccordionItem>
