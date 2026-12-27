@@ -1,7 +1,7 @@
 
 import { animate, createScope, type Scope } from "animejs";
 import Image from "@/lib/shims/image";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import type { Object3D, Points, PointsMaterial } from "three";
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -55,7 +55,7 @@ export function HeroProductMap({
     }
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     applyMode(mode);
     if (mode === "three") setWantsThree(true);
   }, [mode]);
@@ -243,7 +243,10 @@ export function HeroProductMap({
             group.position.y += (-pointer.current.y * 3 - group.position.y) * 0.04;
           }
 
-          renderer.render(scene, camera);
+          // Keep interpolating while hidden so the first visible frame is current.
+          if (modeRef.current === "three" && !document.hidden) {
+            renderer.render(scene, camera);
+          }
           frameId = window.requestAnimationFrame(render);
         };
 
